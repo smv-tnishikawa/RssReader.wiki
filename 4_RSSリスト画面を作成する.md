@@ -10,9 +10,11 @@
 * New -> Java Class と選択します。
 ![](images/rss_list_activity/5_.png)
 * NameにRssListAdapterと入力してOKでクラスを作成します。
+![](images/rss_list_activity/33_.png)
 ![](images/rss_list_activity/6_.png)
 * 同じようにしてRssListItemクラスも作成しておきます。
 ![](images/rss_list_activity/7_.png)
+
 ![](images/rss_list_activity/8_.png)
 ![](images/rss_list_activity/9_.png)
 ![](images/rss_list_activity/10_.png)
