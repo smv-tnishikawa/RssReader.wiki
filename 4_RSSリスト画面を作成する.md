@@ -55,7 +55,7 @@ private void initListView(){
 </pre>
 ![](images/rss_list_activity/18_.png)
 * onCreateメソッドでinitListViewメソッドを呼び出すよう修正します。
-![](images/rss_list_activity/26_.png)
+![](images/rss_list_activity/25_.png)
 
 * 作成しておいたRssListItemにRSSのタイトルと内容を返すメソッドを追加します。
 * 一旦、今は適当な値を返すようにしておきます。 
@@ -66,14 +66,22 @@ private void initListView(){
 ![](images/rss_list_activity/29_.png)
 * MainActivityに戻って、ListViewを置く際に消したTextViewの処理を消しておきます。
 ![](images/rss_list_activity/19_.png)
+* フィールドに保持していた変数も使わないので消していきます。
 ![](images/rss_list_activity/20_.png)
+* 消した変数も使わないので消していきます。
 ![](images/rss_list_activity/21_.png)
 ![](images/rss_list_activity/22_.png)
 ![](images/rss_list_activity/23_.png)
 ![](images/rss_list_activity/24_.png)
-![](images/rss_list_activity/25_.png)
 
+* ここまでで、エラーもなくなり仮想端末で実行できる状態になっているはずなので実行してみると、このような画面になります。
+![](images/rss_list_activity/26_.png)
 
+* タイトルと内容が同じフォントサイズや文字色なので、変えて行きます。
+* app/res/layout/rss_list_item.xmlを開いて、android:textAppearanceにそれぞれスタイルを設定します。
 ![](images/rss_list_activity/30_.png)
+* subTextの方もandroid:textAppearanceにスタイルを設定します。
 ![](images/rss_list_activity/31_.png)
+
+* もう一度、仮想端末で実行すると、このような画面になります。
 ![](images/rss_list_activity/32_.png)
