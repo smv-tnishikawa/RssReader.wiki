@@ -1,8 +1,9 @@
 * RSSリスト画面から作成していきます。
 
-* まずは、画面のlayoutファイルにリスト表示をしてくれるListViewを追加します。
+* まずは、画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるListViewを追加します。
 ![](images/rss_list_activity/1_.png)
 * DesignタブからTextタブに切り替えて、貼り付けたListViewにidをrss_list_viewとつけます。
+* TextViewの記述は削除しておきます。
 ![](images/rss_list_activity/2_.png)
 * ListViewに表示される項目の管理に必要なRssListAdapterクラスを追加します。
 * app/javaの中でMainActivityの入っているディレクトリを選択して右クリックします。
