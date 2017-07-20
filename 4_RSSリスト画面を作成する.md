@@ -54,6 +54,17 @@ private void initListView(){
     }
 </pre>
 ![](images/rss_list_activity/18_.png)
+* onCreateメソッドでinitListViewメソッドを呼び出すよう修正します。
+![](images/rss_list_activity/26_.png)
+
+* 作成しておいたRssListItemにRSSのタイトルと内容を返すメソッドを追加します。
+* 一旦、今は適当な値を返すようにしておきます。 
+![](images/rss_list_activity/27_.png)
+* RssListAdapterでRssのリストを扱うフィールドを追加します。
+![](images/rss_list_activity/28_.png)
+* ListViewで項目ごとに処理する内容をgetViewをオーバーライドして記述します。
+![](images/rss_list_activity/29_.png)
+* MainActivityに戻って、ListViewを置く際に消したTextViewの処理を消しておきます。
 ![](images/rss_list_activity/19_.png)
 ![](images/rss_list_activity/20_.png)
 ![](images/rss_list_activity/21_.png)
@@ -61,10 +72,8 @@ private void initListView(){
 ![](images/rss_list_activity/23_.png)
 ![](images/rss_list_activity/24_.png)
 ![](images/rss_list_activity/25_.png)
-![](images/rss_list_activity/26_.png)
-![](images/rss_list_activity/27_.png)
-![](images/rss_list_activity/28_.png)
-![](images/rss_list_activity/29_.png)
+
+
 ![](images/rss_list_activity/30_.png)
 ![](images/rss_list_activity/31_.png)
 ![](images/rss_list_activity/32_.png)
