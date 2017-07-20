@@ -5,7 +5,7 @@
 ![](images/rss_list_activity/1_.png)
 * DesignタブからTextタブに切り替えて、貼り付けたListViewにidをrss_list_viewとつけます。
 ![](images/rss_list_activity/2_.png)
-* ListViewに必要なRssListAdapterクラスを追加します。
+* ListViewに表示される項目の管理に必要なRssListAdapterクラスを追加します。
 * app/javaの中でMainActivityの入っているディレクトリを選択して右クリックします。
 * New -> Java Class と選択します。
 ![](images/rss_list_activity/5_.png)
@@ -14,17 +14,45 @@
 ![](images/rss_list_activity/6_.png)
 * 同じようにしてRssListItemクラスも作成しておきます。
 ![](images/rss_list_activity/7_.png)
-
+* RssListAdapterにArrayAdapterを継承させます。
 ![](images/rss_list_activity/8_.png)
+* ArrayAdapterを継承させるとエラーが出るので、右クリックしてCreate constructor matching superを選択して実装を追加していきます。
 ![](images/rss_list_activity/9_.png)
+* ArrayAdapter(Context,int,List<T>)のやつを選択して実装を追加します。
 ![](images/rss_list_activity/10_.png)
+* コンストラクタが作成されました。
 ![](images/rss_list_activity/11_.png)
+
+* ListViewで１つの項目のlayoutファイルを作成します。
+* app/res/layoutで右クリックして、New -> Layout resource fileで追加します。
 ![](images/rss_list_activity/12_.png)
+* File nameにrss_list_itemと入力してOKで作成します。
 ![](images/rss_list_activity/13_.png)
+* 作成したlayoutファイルが表示されます。
 ![](images/rss_list_activity/14_.png)
+* ここにTextViewを２つ置いていきます。
 ![](images/rss_list_activity/15_.png)
+* このような感じでTextViewを２つ縦に並んだ状態になります。
 ![](images/rss_list_activity/16_.png)
+* ２つのTextViewにそれぞれtitleTextとsubTextとidをつけます。
 ![](images/rss_list_activity/17_.png)
+* app/java のMainActivityに行って、initListViewメソッドを追加します。
+<pre>
+private void initListView(){
+        final ListView rssListView = (ListView)findViewById(R.id.rss_list_view);
+
+        // リストビューに表示する要素を設定
+        final ArrayList<RssListItem> rssListItems = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            RssListItem item = new RssListItem();
+            rssListItems.add(item);
+        }
+
+        // 出力結果をリストビューに表示
+        RssListAdapter adapter = new RssListAdapter(this, R.layout.rss_list_item, rssListItems);
+        rssListView.setAdapter(adapter);
+    }
+</pre>
 ![](images/rss_list_activity/18_.png)
 ![](images/rss_list_activity/19_.png)
 ![](images/rss_list_activity/20_.png)
