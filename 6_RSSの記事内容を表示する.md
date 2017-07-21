@@ -54,6 +54,7 @@
 </pre>
 ![](images/add_listitem_click/8_.png)
 * ArticleViewerActivityの画面へ遷移してくるためにlaunchFromメソッドを用意しておきます。
+* launchFromメソッドで遷移する際に遷移元からURLを受け取れるようIntentにURLをセットしています。
 <pre>
     private static final String ArticleUrl= "ARTICLE_URL";
     
@@ -66,6 +67,14 @@
     }
 </pre>
 ![](images/add_listitem_click/10_.png)
+* onCreateメソッドないに遷移元から渡されたURLを受け取る処理を追加します。
+<pre>
+        final Intent receiveIntent = getIntent();
+        final String articleUrl = receiveIntent.getStringExtra(ArticleUrl);
+        articleWebView.loadUrl(articleUrl);
+</pre>
+![](images/add_listitem_click/18_.png)
+
 * MainActivityに戻って、記事をクリックした時にメッセージを表示していたコードをArticleViewerActivityに遷移するコードに変更します。
 * 一旦、どの記事をクリックしてもGoogleのサイトが開くようにします。
 <pre>
