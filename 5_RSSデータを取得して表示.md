@@ -1,7 +1,7 @@
 * Web上にあるRSSデータを取得する処理を作成していきます。
 * AndroidではWeb上のデータを取得するような時間のかかる処理は、画面の表示処理などを行っているUIスレッドとは別のスレッドで実行する必要があります。
 * そこで、AsyncWebAccessクラスを作成し、AsyncTaskを継承して別スレッドでWeb上からデータ取得を行います。
----
+
 * AsyncWebAccessクラスを作成します。
 ![](images/get_rss_data/1_.png)
 ![](images/get_rss_data/2_.png)
@@ -60,6 +60,14 @@
         }
         return sb.toString();
     }
+</pre>
+* 別スレッドでの処理終了後に呼ばれるonPostExecuteメソッドはMainActivity側で実装したいので、AsyncWebAccessクラスを抽象クラスに変更し、onPostExecuteメソッドは抽象メソッドとして宣言しておきます。
+<pre>
+public abstract class AsyncWebAccess extends AsyncTask<String, Void, String> {
+    ...
+    @Override
+    protected abstract void onPostExecute(String result);
+}
 </pre>
 ![](images/get_rss_data/5_.png)
 
