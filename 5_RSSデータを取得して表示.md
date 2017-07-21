@@ -100,7 +100,7 @@ public abstract class AsyncWebAccess extends AsyncTask<String, Void, String> {
 
 * RSSデータが取得できたので、データを扱いやすいようにRSSデータからRssListItemの配列を生成するRssParserクラスを作成していきます。
 ![](images/get_rss_data/10_.png)
-* RssParserクラスではXmlPullParserを使用して、parseメソッド内でRSSのXMLを解析してRssListItemを生成し、
+* RssParserクラスではXmlPullParserを使用して、parseメソッド内でRSSのXMLを解析してRssListItemを生成し、配列に格納してます。
 <pre>
 public class RssParser {
     private static final String TAG = RssParser.class.getSimpleName();
@@ -172,8 +172,21 @@ public class RssParser {
 }
 </pre>
 ![](images/get_rss_data/11_.png)
+
+* MainActivityに戻って、RssParserクラスを組み込んで、取得したRSSデータでListViewを更新するようにします。
+* ListViewを更新するために、initListViewメソッドのローカル変数になっていたrssListAdapterをフィールド変数に変更します。
 ![](images/get_rss_data/12_.png)
 ![](images/get_rss_data/13_.png)
+
+* RssListAdapterクラスでupdateメソッドを定義します。
+<pre>
+    public void update(final List<RssListItem> items) {
+        this.clear();
+        this.addAll(items);
+        this.notifyDataSetChanged();
+    }
+</pre>
 ![](images/get_rss_data/14_.png)
+
 ![](images/get_rss_data/15_.png)
 ![](images/get_rss_data/16_.png)
