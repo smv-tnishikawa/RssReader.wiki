@@ -29,14 +29,14 @@
 ![](images/add_listitem_click/6_.png)
 * DesignタブからTextタブに切り替えて、WebViewが画面全体に配置されるよう修正します。
 <pre>
-    <WebView
+    &lt;WebView
         android:id="@+id/article_web_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent" /&gt;
 </pre>
 ![](images/add_listitem_click/7_.png)
 
