@@ -178,7 +178,7 @@ public class RssParser {
 ![](images/get_rss_data/12_.png)
 ![](images/get_rss_data/13_.png)
 
-* RssListAdapterクラスでupdateメソッドを定義します。
+* ListViewを更新するために、RssListAdapterクラスでupdateメソッドを定義しておきます。
 <pre>
     public void update(final List<RssListItem> items) {
         this.clear();
@@ -188,5 +188,16 @@ public class RssParser {
 </pre>
 ![](images/get_rss_data/14_.png)
 
+* MainActivityでrequestRssメソッド内で定義している
+onPostExecuteメソッドでログ出力していたコードをRSSデータからListViewを更新する処理に修正します。
+<pre>
+            @Override
+            protected void onPostExecute(String result) {
+                RssParser rssParser = new RssParser();
+                List<RssListItem> rssListItems = rssParser.parse(result);
+                adapter.update(rssListItems);
+            }
+</pre>
 ![](images/get_rss_data/15_.png)
+* 仮想端末で実行すると、RSSで取得したデータがListViewに表示されます。
 ![](images/get_rss_data/16_.png)
