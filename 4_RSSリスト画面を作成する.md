@@ -61,13 +61,16 @@ private void initListView(){
 * onCreateメソッドでinitListViewメソッドを呼び出すよう修正します。
 ![](images/rss_list_activity/25_.png)
 
-#### 作成しておいたRssListItemにRSSのタイトルと内容を返すメソッドを追加します。 ####
+#### RssListItemにRSSのタイトルと内容を返すメソッドを追加します。 ####
 * 一旦、今は適当な値を返すようにしておきます。 
 ![](images/rss_list_activity/27_.png)
-* RssListAdapterでRssのリストを扱うフィールドを追加します。
+
+#### RssListAdapterでRssのリストを扱うフィールドを追加します。 ####
 ![](images/rss_list_activity/28_.png)
 * ListViewで項目ごとに処理する内容をgetViewをオーバーライドして記述します。
 ![](images/rss_list_activity/29_.png)
+
+#### MainActivityの不要な処理を削除します。 ####
 * MainActivityに戻って、ListViewを置く際に消したTextViewの処理を消しておきます。
 ![](images/rss_list_activity/19_.png)
 * フィールドに保持していた変数も使わないので消していきます。
