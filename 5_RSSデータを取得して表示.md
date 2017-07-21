@@ -95,9 +95,82 @@ public abstract class AsyncWebAccess extends AsyncTask<String, Void, String> {
     private static final String TAG = MainActivity.class.getSimpleName();
 </pre>
 ![](images/get_rss_data/8_.png)
-
+* 仮想端末で実行してみると、Android MonitorタブのlogcatでMainActivityでログをフィルタすると、このようにRSSデータのログがでます。
 ![](images/get_rss_data/9_.png)
+
+* RSSデータが取得できたので、データを扱いやすいようにRSSデータからRssListItemの配列を生成するRssParserクラスを作成していきます。
 ![](images/get_rss_data/10_.png)
+* RssParserクラスではXmlPullParserを使用して、parseメソッド内でRSSのXMLを解析してRssListItemを生成し、
+<pre>
+public class RssParser {
+    private static final String TAG = RssParser.class.getSimpleName();
+
+    private XmlPullParser parser;
+
+    public RssParser() {
+        XmlPullParserFactory factory;
+        try {
+            factory = XmlPullParserFactory.newInstance();
+            factory.setNamespaceAware(true);
+            this.parser = factory.newPullParser();
+        } catch (XmlPullParserException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public List<RssListItem> parse(String rssData) {
+        if (parser == null) {
+            return new ArrayList<>();
+        }
+
+        ArrayList<RssListItem> rssListItems = new ArrayList<>();
+        try {
+            parser.setInput(new StringReader(rssData));
+            int eventType = parser.getEventType();
+            RssListItem rssListItem = null;
+            String text = null;
+            while (eventType != XmlPullParser.END_DOCUMENT) {
+                if (eventType == XmlPullParser.START_DOCUMENT) {
+                } else if (eventType == XmlPullParser.START_TAG) {
+                    final String tagName = parser.getName();
+                    switch (tagName) {
+                        case "item":
+                            rssListItem = new RssListItem();
+                            break;
+                    }
+                } else if (eventType == XmlPullParser.TEXT) {
+                    text = parser.getText();
+                } else if (eventType == XmlPullParser.END_TAG) {
+                    final String tagName = parser.getName();
+                    switch (tagName) {
+                        case "item":
+                            rssListItems.add(rssListItem);
+                            rssListItem = null;
+                            break;
+                        case "title":
+                            if (rssListItem != null) {
+                                rssListItem.setTitle(text);
+                                text = null;
+                            }
+                            break;
+                        case "description":
+                            if (rssListItem != null) {
+                                rssListItem.setSubText(text);
+                                text = null;
+                            }
+                            break;
+                    }
+                }
+                eventType = parser.next();
+            }
+        } catch (XmlPullParserException | IOException e) {
+            e.printStackTrace();
+        }
+
+        return rssListItems;
+    }
+}
+</pre>
 ![](images/get_rss_data/11_.png)
 ![](images/get_rss_data/12_.png)
 ![](images/get_rss_data/13_.png)
