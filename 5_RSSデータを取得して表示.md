@@ -1,8 +1,9 @@
 * Web上にあるRSSデータを取得する処理を作成していきます。
 * AndroidではWeb上のデータを取得するような時間のかかる処理は、画面の表示処理などを行っているUIスレッドとは別のスレッドで実行する必要があります。
 * そこで、AsyncWebAccessクラスを作成し、AsyncTaskを継承して別スレッドでWeb上からデータ取得を行います。
-![](images/get_rss_data/1_.png)
+---
 * AsyncWebAccessクラスを作成します。
+![](images/get_rss_data/1_.png)
 ![](images/get_rss_data/2_.png)
 * AsyncWebAccessクラスにAsyncTaskを継承させ、必要なメソッドをオーバーライドします。一旦、中身は空のままにしておきます。
 ![](images/get_rss_data/3_.png)
