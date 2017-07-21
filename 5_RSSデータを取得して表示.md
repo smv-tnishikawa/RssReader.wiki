@@ -61,7 +61,9 @@
         return sb.toString();
     }
 </pre>
-* 別スレッドでの処理終了後に呼ばれるonPostExecuteメソッドはMainActivity側で実装したいので、AsyncWebAccessクラスを抽象クラスに変更し、onPostExecuteメソッドは抽象メソッドとして宣言しておきます。
+* 別スレッドでの処理終了後に呼ばれるonPostExecuteメソッド内では、取得したRSSからListViewを更新する処理を後で実装します。
+* この処理はMainActivity側にまとめておきたいので、AsyncWebAccessクラスを抽象クラスに変更し、
+onPostExecuteメソッドは抽象メソッドとして宣言しておきます。
 <pre>
 public abstract class AsyncWebAccess extends AsyncTask<String, Void, String> {
     ...
