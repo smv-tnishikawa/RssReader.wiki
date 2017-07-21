@@ -1,5 +1,6 @@
-#### RSSリスト画面から作成していきます。 ####
+#### RSSリスト画面を作成していきます。 ####
 
+#### ListViewを追加します。 ####
 * 画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるListViewを追加します。
 ![](images/rss_list_activity/1_.png)
 * DesignタブからTextタブに切り替えて、貼り付けたListViewにidをrss_list_viewとつけます。
@@ -37,6 +38,8 @@
 ![](images/rss_list_activity/16_.png)
 * ２つのTextViewにそれぞれtitleTextとsubTextとidをつけます。
 ![](images/rss_list_activity/17_.png)
+
+#### ListViewの項目を表示する処理を追加します。 ####
 * app/java のMainActivityに行って、initListViewメソッドを追加します。
 <pre>
 private void initListView(){
