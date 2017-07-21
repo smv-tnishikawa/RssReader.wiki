@@ -84,7 +84,7 @@
 * 仮想端末で実行して、記事をクリックするとGoogleのサイトが表示されます。
 ![](images/add_listitem_click/12_.png)
 
-* RSSのデータから記事のURLを取得しておき、クリックした記事のURLをArticleViewerActivityで開くようにしています。
+#### RSSのデータから記事のURLを取得しておき、クリックした記事のURLをArticleViewerActivityで開くようにしていきます。 ####
 * RssListItemに記事のURLを扱えるようにフィールド変数とメソッドを追加します。
 <pre>
 　　private String url;
