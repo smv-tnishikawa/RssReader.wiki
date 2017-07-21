@@ -17,12 +17,41 @@
 ![](images/add_listitem_click/2_.png)
 
 * 記事の元サイトを表示する画面を作っていきます。
+* MainActivityのあるディレクトリで、New -> Activity -> Gallaryを選択します。
 ![](images/add_listitem_click/16_.png)
+* Empty Activity を選択します。
 ![](images/add_listitem_click/3_.png)
+* Activity Name に ArticleViewerActivity と入力して作成します。
 ![](images/add_listitem_click/4_.png)
+* ArticleViewerActivityが作成されます。
 ![](images/add_listitem_click/5_.png)
+* ArticleViewerActivityのlayoutファイルを開き、ブラウザのような機能を持ったWebViewを貼り付けます。
 ![](images/add_listitem_click/6_.png)
+* DesignタブからTextタブに切り替えて、WebViewが画面全体に配置されるよう修正します。
+<pre>
+    <WebView
+        android:id="@+id/article_web_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+</pre>
 ![](images/add_listitem_click/7_.png)
+
+* ArticleViewerActivityに戻って、WebViewを初期化するinitArticleWebViewメソッドを追加します。
+* WebView自体はarticleWebViewとして、フィールド変数に保持しておきます。
+<pre>
+    @SuppressLint("SetJavaScriptEnabled")
+    private void initArticleWebView() {
+        articleWebView = (WebView) findViewById(R.id.article_web_view);
+        //リンクをタップしたときに標準ブラウザを起動させない
+        articleWebView.setWebViewClient(new WebViewClient());
+        //jacascriptを許可する
+        articleWebView.getSettings().setJavaScriptEnabled(true);
+    }
+</pre>
 ![](images/add_listitem_click/8_.png)
 ![](images/add_listitem_click/9_.png)
 ![](images/add_listitem_click/10_.png)
