@@ -1,11 +1,12 @@
-* RSSリスト画面から作成していきます。
+#### RSSリスト画面から作成していきます。 ####
 
-* まずは、画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるListViewを追加します。
+* 画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるListViewを追加します。
 ![](images/rss_list_activity/1_.png)
 * DesignタブからTextタブに切り替えて、貼り付けたListViewにidをrss_list_viewとつけます。
 * TextViewの記述は削除しておきます。
 ![](images/rss_list_activity/2_.png)
-* ListViewに表示される項目の管理に必要なRssListAdapterクラスを追加します。
+
+#### ListViewに表示される項目の管理に必要なRssListAdapterクラスを追加します。 ####
 * app/javaの中でMainActivityの入っているディレクトリを選択して右クリックします。
 * New -> Java Class と選択します。
 ![](images/rss_list_activity/5_.png)
@@ -16,14 +17,14 @@
 ![](images/rss_list_activity/7_.png)
 * RssListAdapterにArrayAdapterを継承させます。
 ![](images/rss_list_activity/8_.png)
-* ArrayAdapterを継承させるとエラーが出るので、右クリックしてCreate constructor matching superを選択して実装を追加していきます。
+* ArrayAdapterを継承させるとエラーが出るので、クリックしてCreate constructor matching superを選択して実装を追加していきます。
 ![](images/rss_list_activity/9_.png)
 * ArrayAdapter(Context,int,List<T>)のやつを選択して実装を追加します。
 ![](images/rss_list_activity/10_.png)
 * コンストラクタが作成されました。
 ![](images/rss_list_activity/11_.png)
 
-* ListViewで１つの項目のlayoutファイルを作成します。
+#### ListViewの１項目分のlayoutファイルを作成します。 ####
 * app/res/layoutで右クリックして、New -> Layout resource fileで追加します。
 ![](images/rss_list_activity/12_.png)
 * File nameにrss_list_itemと入力してOKで作成します。
@@ -57,7 +58,7 @@ private void initListView(){
 * onCreateメソッドでinitListViewメソッドを呼び出すよう修正します。
 ![](images/rss_list_activity/25_.png)
 
-* 作成しておいたRssListItemにRSSのタイトルと内容を返すメソッドを追加します。
+#### 作成しておいたRssListItemにRSSのタイトルと内容を返すメソッドを追加します。 ####
 * 一旦、今は適当な値を返すようにしておきます。 
 ![](images/rss_list_activity/27_.png)
 * RssListAdapterでRssのリストを扱うフィールドを追加します。
@@ -77,7 +78,7 @@ private void initListView(){
 * ここまでで、エラーもなくなり仮想端末で実行できる状態になっているはずなので実行してみると、このような画面になります。
 ![](images/rss_list_activity/26_.png)
 
-* タイトルと内容が同じフォントサイズや文字色なので、変えて行きます。
+#### タイトルと内容が同じフォントサイズや文字色なので、変えて行きます。 ####
 * app/res/layout/rss_list_item.xmlを開いて、android:textAppearanceにそれぞれスタイルを設定します。
 ![](images/rss_list_activity/30_.png)
 * subTextの方もandroid:textAppearanceにスタイルを設定します。
