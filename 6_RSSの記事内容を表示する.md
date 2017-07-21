@@ -66,8 +66,53 @@
     }
 </pre>
 ![](images/add_listitem_click/10_.png)
+* MainActivityに戻って、記事をクリックした時にメッセージを表示していたコードをArticleViewerActivityに遷移するコードに変更します。
+* 一旦、どの記事をクリックしてもGoogleのサイトが開くようにします。
+<pre>
+     ArticleViewerActivity.launchFrom(MainActivity.this,"https://www.google.co.jp/");
+</pre>
 ![](images/add_listitem_click/11_.png)
+* 仮想端末で実行して、記事をクリックするとGoogleのサイトが表示されます。
 ![](images/add_listitem_click/12_.png)
+
+* RSSのデータから記事のURLを取得しておき、クリックした記事のURLをArticleViewerActivityで開くようにしています。
+* RssListItemに記事のURLを扱えるようにフィールド変数とメソッドを追加します。
+<pre>
+　　private String url;
+　　
+　　...
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
+    }
+</pre>
 ![](images/add_listitem_click/13_.png)
+
+* RssParserでRSSから記事のURLを取得する処理を追加します。
+<pre>
+                        case "link":
+                            if (rssListItem != null) {
+                                rssListItem.setUrl(text);
+                                text = null;
+                            }
+                            break;
+</pre>
 ![](images/add_listitem_click/14_.png)
+
+* MainActivityでArticleViewerActivityに遷移する際に記事のURLを渡す用に修正します。
+<pre>
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                final ListView listView = (ListView) parent;
+                final RssListItem item = (RssListItem) listView.getItemAtPosition(position);
+                final String url = item.getUrl();
+                ArticleViewerActivity.launchFrom(MainActivity.this, url);
+            }
+</pre>
+![](images/add_listitem_click/17_.png)
+
+* 仮想端末で実行して、記事をクリックすると、その記事のサイトが表示されます。
 ![](images/add_listitem_click/15_.png)
