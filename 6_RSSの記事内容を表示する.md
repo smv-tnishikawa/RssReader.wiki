@@ -53,7 +53,18 @@
     }
 </pre>
 ![](images/add_listitem_click/8_.png)
-![](images/add_listitem_click/9_.png)
+* ArticleViewerActivityの画面へ遷移してくるためにlaunchFromメソッドを用意しておきます。
+<pre>
+    private static final String ArticleUrl= "ARTICLE_URL";
+    
+    ...
+    
+    public static void launchFrom(Activity activity , String url){
+        Intent intent = new Intent(activity.getApplicationContext(),ArticleViewerActivity.class);
+        intent.putExtra(ArticleUrl , url);
+        activity.startActivity(intent);
+    }
+</pre>
 ![](images/add_listitem_click/10_.png)
 ![](images/add_listitem_click/11_.png)
 ![](images/add_listitem_click/12_.png)
