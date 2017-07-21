@@ -73,9 +73,29 @@ public abstract class AsyncWebAccess extends AsyncTask<String, Void, String> {
 </pre>
 ![](images/get_rss_data/5_.png)
 
+* MainActivityに戻って、Rssデータを取得してListViewを更新するrequestRssメソッドをAsyncWebAccessを使って実装します。
+* ここではまだ、取得したRSSデータはデバッグログに出力して、RSSデータがちゃんと取得できているか確認できるようにしておきます。
+<pre>
+    private void requestRss() {
+        final AsyncWebAccess asyncWebAccess = new AsyncWebAccess() {
+            @Override
+            protected void onPostExecute(String result) {
+                Log.d(TAG,result);
+            }
+        };
+        String[] params = {"http://feeds.feedburner.com/hatena/b/hotentry"};
+        asyncWebAccess.execute(params);
+    }
+</pre>
 ![](images/get_rss_data/6_.png)
+* onCreateでrequestRssメソッドを呼び出すようにしておきます。
 ![](images/get_rss_data/7_.png)
+* デバッグログを表示する際にどのクラスのログなのかわかりやすくするためにTAGを宣言しておきます。
+<pre>
+    private static final String TAG = MainActivity.class.getSimpleName();
+</pre>
 ![](images/get_rss_data/8_.png)
+
 ![](images/get_rss_data/9_.png)
 ![](images/get_rss_data/10_.png)
 ![](images/get_rss_data/11_.png)
