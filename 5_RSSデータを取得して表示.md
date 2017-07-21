@@ -10,9 +10,7 @@
 * Androidではアプリからインターネットにアクセスするには、インターネットアクセスのPermissionが必要になります。
 * app/manifestsのAndroidManifest.xmlを開き、下記のインターネットアクセスのPermissionを追加します。
 <pre>
-
- '/<uses-permission android:name="android.permission.INTERNET" />'
-
+&lt;uses-permission android:name="android.permission.INTERNET" /&gt;
 </pre>
 ![](images/get_rss_data/4_.png)
 
