@@ -8,15 +8,60 @@
 ![](images/get_rss_data/3_.png)
 
 * Androidではアプリからインターネットにアクセスするには、インターネットアクセスのPermissionが必要になります。
-* app/manifestsのAndroidManifest.xmlを開き、下記のインターネットアクセスのPermissionを追加します。
+* app/manifestsのAndroidManifest.xmlを開き、インターネットアクセスのPermissionを追加しておきます。
 <pre>
 &lt;uses-permission android:name="android.permission.INTERNET" /&gt;
 </pre>
 ![](images/get_rss_data/4_.png)
 
+* AsyncWebAccessクラスに戻り、別スレッドで行う処理をdoInBackgroundに実装します。
+* 例外処理でゴチャゴチャしてますが、URLを受け取り、そのURLからデータを取得して、データをStringにして返す単純な処理です。
+<pre>
+@Override
+    protected String doInBackground(String... params) {
+        if (params.length <= 0) {
+            return "";
+        }
+        URL url = null;
+        try {
+            url = new URL(params[0]);
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        }
+        if (url == null) {
+            return "";
+        }
 
+        final StringBuilder sb = new StringBuilder();
+        HttpURLConnection connection = null;
+        BufferedReader reader = null;
+        try {
+            connection = (HttpURLConnection) url.openConnection();
+            reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), "UTF-8"));
 
+            String line;
+            while ((line = reader.readLine()) != null) {
+                sb.append(line);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        } finally {
+            if (reader != null) {
+                try {
+                    reader.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
+        return sb.toString();
+    }
+</pre>
 ![](images/get_rss_data/5_.png)
+
 ![](images/get_rss_data/6_.png)
 ![](images/get_rss_data/7_.png)
 ![](images/get_rss_data/8_.png)
