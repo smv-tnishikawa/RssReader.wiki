@@ -1,6 +1,6 @@
 #### RSSの記事リストが表示できるようになったので、記事の元サイトを開けるようにしましょう。 ####
 
-* ListViewで記事をクリックした時の動作を定義します。
+* MainAvtivityでListViewで記事をクリックした時の動作を定義します。
 * 一旦、クリックした時に何番目の記事かをメッセージで表示するようにします。
 <pre>
         rssListView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
