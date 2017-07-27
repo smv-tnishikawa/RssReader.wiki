@@ -37,6 +37,24 @@
 * RecyclerView.Adapterを継承させるとエラーが出るので、クリックしてimplement methodsを選択して実装を追加していきます。
 ![](images/rss_list_activity/36_.png)
 ![](images/rss_list_activity/37_.png)
+```java
+public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHolder> {
+    @Override
+    public RssListAdapter.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        return null;
+    }
+
+    @Override
+    public void onBindViewHolder(RssListAdapter.ViewHolder holder, int position) {
+
+    }
+
+    @Override
+    public int getItemCount() {
+        return 0;
+    }
+}
+```
 
 #### RecycleViewの１項目分のlayoutファイルを作成します。 ####
 * app/res/layoutで右クリックして、New -> Layout resource fileで追加します。
