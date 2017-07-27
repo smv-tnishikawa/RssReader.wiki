@@ -51,6 +51,40 @@
 ![](images/rss_list_activity/16_.png)
 * ２つのTextViewにそれぞれtitleTextとsubTextとidをつけます。
 ![](images/rss_list_activity/17_.png)
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:layout_marginBottom="10dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:background="?android:selectableItemBackground">
+
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="TextView"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+
+    <TextView
+        android:id="@+id/subText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="TextView"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:textAppearance="@style/TextAppearance.AppCompat.Caption" />
+
+</LinearLayout>
+```
 
 #### ListViewの項目を表示する処理を追加します。 ####
 * app/java のMainActivityに行って、initListViewメソッドを追加します。
@@ -87,13 +121,76 @@ public class RssData {
 ```
 ![](images/rss_list_activity/41_.png)
 
-#### RssListAdapterでRssのリストを扱うフィールドを追加します。 ####
-![](images/rss_list_activity/28_.png)
-* ListViewで項目ごとに処理する内容をgetViewをオーバーライドして記述します。
-![](images/rss_list_activity/29_.png)
+#### RssListAdapterでRssDataを扱う処理を追加します。 ####
+* RecyclerViewで項目ごとに処理する内容をonBindViewHolderなどをオーバーライドして記述します。
+```java
+public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHolder> {
+
+    private List<RssData> dataset;
+    private OnItemClickListener onItemClickListener;
+
+    public RssListAdapter(List<RssData> dataset) {
+        this.dataset = dataset;
+    }
+
+    @Override
+    public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        View v = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.rss_list_item, parent, false);
+        return new ViewHolder(v);
+    }
+
+    @Override
+    public void onBindViewHolder(final ViewHolder holder, final int position) {
+        holder.titleTextView.setText(dataset.get(position).title);
+        holder.subTextView.setText(dataset.get(position).title);
+
+        if (onItemClickListener != null) {
+            holder.itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    onItemClickListener.onClick(view, dataset.get(holder.getAdapterPosition()));
+                }
+            });
+        }
+    }
+
+    @Override
+    public int getItemCount() {
+        return dataset.size();
+    }
+
+    public void setOnClickListener(RssListAdapter.OnItemClickListener onClickListener) {
+        this.onItemClickListener = onClickListener;
+    }
+
+    public void updateList(List<RssData> dataset) {
+        this.dataset.clear();
+        this.dataset.addAll(dataset);
+        this.notifyDataSetChanged();
+    }
+
+    static class ViewHolder extends RecyclerView.ViewHolder {
+        View itemView;
+        TextView titleTextView;
+        TextView subTextView;
+
+        public ViewHolder(View itemView) {
+            super(itemView);
+            this.itemView = itemView;
+            this.titleTextView = (TextView) itemView.findViewById(R.id.titleText);
+            this.subTextView = (TextView) itemView.findViewById(R.id.subText);
+        }
+    }
+
+    public interface OnItemClickListener {
+        void onClick(View view, RssData rssData);
+    }
+}
+```
 
 #### MainActivityの不要な処理を削除します。 ####
-* MainActivityに戻って、ListViewを置く際に消したTextViewの処理を消しておきます。
+* MainActivityに戻って、RecyclerViewを置く際に消したTextViewの処理を消しておきます。
 ![](images/rss_list_activity/19_.png)
 * フィールドに保持していた変数も使わないので消していきます。
 ![](images/rss_list_activity/20_.png)
@@ -104,7 +201,7 @@ public class RssData {
 ![](images/rss_list_activity/24_.png)
 
 * ここまでで、エラーもなくなり仮想端末で実行できる状態になっているはずなので実行してみると、このような画面になります。
-![](images/rss_list_activity/26_.png)
+![](images/rss_list_activity/44_.png)
 
 #### タイトルと内容が同じフォントサイズや文字色なので、変えて行きます。 ####
 * app/res/layout/rss_list_item.xmlを開いて、android:textAppearanceにそれぞれスタイルを設定します。
