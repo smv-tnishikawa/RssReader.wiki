@@ -10,7 +10,7 @@
             }
         });
 ```
-![](images/add_listitem_click/1_.png)
+![](images/add_listitem_click/20_.png)
 * 仮想端末で動かして、記事をクリックするとメッセージが表示されます。
 ![](images/add_listitem_click/19_.png)
 
