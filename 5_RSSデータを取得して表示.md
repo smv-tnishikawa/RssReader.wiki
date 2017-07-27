@@ -180,10 +180,7 @@ public class RssParser {
 ```
 ![](images/get_rss_data/11_.png)
 
-* MainActivityに戻って、RssParserクラスを組み込んで、取得したRSSデータでRecycleViewを更新するようにします。
-* RecycleViewを更新するために、initListViewメソッドのローカル変数になっていたrssListAdapterをフィールド変数に変更します。
-![](images/get_rss_data/12_.png)
-![](images/get_rss_data/13_.png)
+#### MainActivityに戻って、RssParserクラスを組み込んで、取得したRSSデータでRecycleViewを更新するようにします。####
 
 * RecycleViewを更新するために、RssListAdapterクラスでupdateメソッドを定義しておきます。
 ```java
