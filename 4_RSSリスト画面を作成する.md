@@ -182,12 +182,6 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
         this.onItemClickListener = onClickListener;
     }
 
-    public void updateList(List<RssData> dataset) {
-        this.dataset.clear();
-        this.dataset.addAll(dataset);
-        this.notifyDataSetChanged();
-    }
-
     static class ViewHolder extends RecyclerView.ViewHolder {
         View itemView;
         TextView titleTextView;
