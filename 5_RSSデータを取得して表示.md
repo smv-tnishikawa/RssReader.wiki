@@ -88,7 +88,14 @@ public abstract class AsyncWebAccess extends AsyncTask<String, Void, String> {
     }
 ```
 ![](images/get_rss_data/6_.png)
-* onCreateでrequestRssメソッドを呼び出すようにしておきます。
+* onStartでrequestRssメソッドを呼び出すようにしておきます。
+```java
+@Override
+    protected void onStart() {
+        super.onStart();
+        requestRss();
+    }
+```
 ![](images/get_rss_data/7_.png)
 * デバッグログを表示する際にどのクラスのログなのかわかりやすくするためにTAGを宣言しておきます。
 ```java
