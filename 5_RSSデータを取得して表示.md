@@ -61,7 +61,7 @@
         return sb.toString();
     }
 ```
-* 別スレッドでの処理終了後に呼ばれるonPostExecuteメソッド内では、取得したRSSからListViewを更新する処理を後で実装します。
+* 別スレッドでの処理終了後に呼ばれるonPostExecuteメソッド内では、取得したRSSからRecycleViewを更新する処理を後で実装します。
 * この処理はMainActivity側にまとめておきたいので、AsyncWebAccessクラスを抽象クラスに変更し、
 onPostExecuteメソッドは抽象メソッドとして宣言しておきます。
 ```java
@@ -189,7 +189,7 @@ public class RssParser {
 ![](images/get_rss_data/14_.png)
 
 * MainActivityでrequestRssメソッド内で定義している
-onPostExecuteメソッドでログ出力していたコードをRSSデータからListViewを更新する処理に修正します。
+onPostExecuteメソッドでログ出力していたコードをRSSデータからRecycleViewを更新する処理に修正します。
 ```java
             @Override
             protected void onPostExecute(String result) {
@@ -199,5 +199,5 @@ onPostExecuteメソッドでログ出力していたコードをRSSデータか�
             }
 ```
 ![](images/get_rss_data/15_.png)
-* 仮想端末で実行すると、RSSで取得したデータがListViewに表示されます。
+* 仮想端末で実行すると、RSSで取得したデータがRecycleViewに表示されます。
 ![](images/get_rss_data/16_.png)
