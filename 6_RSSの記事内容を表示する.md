@@ -83,43 +83,16 @@
 ![](images/add_listitem_click/12_.png)
 
 #### RSSのデータから記事のURLを取得しておき、クリックした記事のURLをArticleViewerActivityで開くようにしていきます。 ####
-* RssListItemに記事のURLを扱えるようにフィールド変数とメソッドを追加します。
-```java
-　　private String url;
-　　
-　　...
-
-    public String getUrl() {
-        return url;
-    }
-
-    public void setUrl(String url) {
-        this.url = url;
-    }
-```
-![](images/add_listitem_click/13_.png)
-
-* RssParserでRSSから記事のURLを取得する処理を追加します。
-```java
-                        case "link":
-                            if (rssListItem != null) {
-                                rssListItem.setUrl(text);
-                                text = null;
-                            }
-                            break;
-```
-![](images/add_listitem_click/14_.png)
-
 * MainActivityでArticleViewerActivityに遷移する際に記事のURLを渡す用に修正します。
 ```java
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                final ListView listView = (ListView) parent;
-                final RssListItem item = (RssListItem) listView.getItemAtPosition(position);
-                final String url = item.getUrl();
-                ArticleViewerActivity.launchFrom(MainActivity.this, url);
+            @Override
+            public void onClick(View view, RssData rssData) {
+                final String title = rssData.title;
+                final String url = rssData.url;
+                ArticleViewerActivity.launchFrom(MainActivity.this, title, url);
             }
 ```
-![](images/add_listitem_click/17_.png)
+![](images/add_listitem_click/21_.png)
 
 * 仮想端末で実行して、記事をクリックすると、その記事のサイトが表示されます。
 ![](images/add_listitem_click/15_.png)
