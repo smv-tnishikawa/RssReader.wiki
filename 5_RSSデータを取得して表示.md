@@ -96,7 +96,7 @@ public abstract class AsyncWebAccess extends AsyncTask<String, Void, String> {
         requestRss();
     }
 ```
-![](images/get_rss_data/7_.png)
+![](images/get_rss_data/21_.png)
 * デバッグログを表示する際にどのクラスのログなのかわかりやすくするためにTAGを宣言しておきます。
 ```java
     private static final String TAG = MainActivity.class.getSimpleName();
