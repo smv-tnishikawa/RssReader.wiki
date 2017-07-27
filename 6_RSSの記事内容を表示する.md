@@ -12,7 +12,7 @@
 ```
 ![](images/add_listitem_click/1_.png)
 * 仮想端末で動かして、記事をクリックするとメッセージが表示されます。
-![](images/add_listitem_click/2_.png)
+![](images/add_listitem_click/19_.png)
 
 #### 記事の元サイトを表示する画面を作っていきます。 ####
 * MainActivityのあるディレクトリで、New -> Activity -> Gallaryを選択します。
