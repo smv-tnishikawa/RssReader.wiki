@@ -194,8 +194,8 @@ onPostExecuteメソッドでログ出力していたコードをRSSデータか�
             @Override
             protected void onPostExecute(String result) {
                 RssParser rssParser = new RssParser();
-                List<RssListItem> rssListItems = rssParser.parse(result);
-                adapter.update(rssListItems);
+                List<RssData> rssListItems = rssParser.parse(result);
+                rssListAdapter.updateList(rssListItems);
             }
 ```
 ![](images/get_rss_data/15_.png)
