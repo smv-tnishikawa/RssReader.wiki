@@ -202,12 +202,3 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
 
 * ここまでで、エラーもなくなり仮想端末で実行できる状態になっているはずなので実行してみると、このような画面になります。
 ![](images/rss_list_activity/44_.png)
-
-#### タイトルと内容が同じフォントサイズや文字色なので、変えて行きます。 ####
-* app/res/layout/rss_list_item.xmlを開いて、android:textAppearanceにそれぞれスタイルを設定します。
-![](images/rss_list_activity/30_.png)
-* subTextの方もandroid:textAppearanceにスタイルを設定します。
-![](images/rss_list_activity/31_.png)
-
-* もう一度、仮想端末で実行すると、このような画面になります。
-![](images/rss_list_activity/32_.png)
