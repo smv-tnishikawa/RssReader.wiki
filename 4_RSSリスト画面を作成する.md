@@ -1,6 +1,6 @@
 #### RSSリスト画面を作成していきます。 ####
 
-#### ListViewを追加します。 ####
+#### RecycleViewを追加します。 ####
 * 画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるRecycleViewを追加します。
 * DesignタブからTextタブに切り替えて、RecycleViewを追加します。
 ```xml
@@ -34,7 +34,7 @@
 ![](images/rss_list_activity/38_.png)
 * RssListAdapterにRecyclerView.Adapterを継承させます。
 ![](images/rss_list_activity/35_.png)
-* RecyclerView.Adapterを継承させるとエラーが出るので、クリックしてimplements methodsを選択して実装を追加していきます。
+* RecyclerView.Adapterを継承させるとエラーが出るので、クリックしてimplement methodsを選択して実装を追加していきます。
 ![](images/rss_list_activity/36_.png)
 ![](images/rss_list_activity/37_.png)
 
@@ -54,29 +54,38 @@
 
 #### ListViewの項目を表示する処理を追加します。 ####
 * app/java のMainActivityに行って、initListViewメソッドを追加します。
-<pre>
-private void initListView(){
-        final ListView rssListView = (ListView)findViewById(R.id.rss_list_view);
+```java
+    private void initListView() {
+        final RecyclerView rssListView = (RecyclerView) findViewById(R.id.rss_list_view);
+        rssListView.setHasFixedSize(true);
+        rssListView.setLayoutManager(new LinearLayoutManager(this));
 
-        // リストビューに表示する要素を設定
-        final ArrayList<RssListItem> rssListItems = new ArrayList<>();
+        final ArrayList rssListItems = new ArrayList<>();
         for (int i = 0; i < 3; i++) {
-            RssListItem item = new RssListItem();
+            RssData item = new RssData();
+            item.title = "テストタイトル";
+            item.subText = "テストテキスト";
             rssListItems.add(item);
         }
 
-        // 出力結果をリストビューに表示
-        RssListAdapter adapter = new RssListAdapter(this, R.layout.rss_list_item, rssListItems);
-        rssListView.setAdapter(adapter);
+        rssListAdapter = new RssListAdapter(rssListItems);
+        rssListView.setAdapter(rssListAdapter);
     }
-</pre>
-![](images/rss_list_activity/18_.png)
+```
+![](images/rss_list_activity/39_.png)
 * onCreateメソッドでinitListViewメソッドを呼び出すよう修正します。
-![](images/rss_list_activity/25_.png)
+![](images/rss_list_activity/40_.png)
 
-#### RssListItemにRSSのタイトルと内容を返すメソッドを追加します。 ####
-* 一旦、今は適当な値を返すようにしておきます。 
-![](images/rss_list_activity/27_.png)
+#### RssDataにRSSのタイトルと内容、URL格納数フィールドを追加します。 ####
+```java
+public class RssData {
+
+    public String title;
+    public String subText;
+    public String url;
+}
+```
+![](images/rss_list_activity/41_.png)
 
 #### RssListAdapterでRssのリストを扱うフィールドを追加します。 ####
 ![](images/rss_list_activity/28_.png)
