@@ -31,11 +31,12 @@
 ![](images/rss_list_activity/33_.png)
 ![](images/rss_list_activity/6_.png)
 * 同じようにしてRssDataクラスも作成しておきます。
-![](images/rss_list_activity/35_.png)
+![](images/rss_list_activity/38_.png)
 * RssListAdapterにRecyclerView.Adapterを継承させます。
-![](images/rss_list_activity/8_.png)
-* RecyclerView.Adapterを継承させるとエラーが出るので、クリックしてCreate constructor matching superを選択して実装を追加していきます。
-![](images/rss_list_activity/9_.png)
+![](images/rss_list_activity/35_.png)
+* RecyclerView.Adapterを継承させるとエラーが出るので、クリックしてimplements methodsを選択して実装を追加していきます。
+![](images/rss_list_activity/36_.png)
+![](images/rss_list_activity/37_.png)
 
 #### RecycleViewの１項目分のlayoutファイルを作成します。 ####
 * app/res/layoutで右クリックして、New -> Layout resource fileで追加します。
