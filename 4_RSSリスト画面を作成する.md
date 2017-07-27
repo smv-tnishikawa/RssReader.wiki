@@ -2,8 +2,25 @@
 
 #### ListViewを追加します。 ####
 * 画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるRecycleViewを追加します。
-* DesignタブからTextタブに切り替えて、貼り付けたRecycleViewにidをrss_list_viewとつけます。
-* TextViewの記述は削除しておきます。
+* DesignタブからTextタブに切り替えて、RecycleViewを追加します。
+```xml
+    <FrameLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <android.support.v7.widget.RecyclerView
+            android:id="@+id/rss_list_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbars="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </FrameLayout>
+```
 ![](images/rss_list_activity/34_.png)
 
 #### ListViewに表示される項目の管理に必要なRssListAdapterクラスを追加します。 ####
