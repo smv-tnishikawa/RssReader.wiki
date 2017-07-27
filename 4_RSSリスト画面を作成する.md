@@ -1,11 +1,10 @@
 #### RSSリスト画面を作成していきます。 ####
 
 #### ListViewを追加します。 ####
-* 画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるListViewを追加します。
-![](images/rss_list_activity/1_.png)
-* DesignタブからTextタブに切り替えて、貼り付けたListViewにidをrss_list_viewとつけます。
+* 画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるRecycleViewを追加します。
+* DesignタブからTextタブに切り替えて、貼り付けたRecycleViewにidをrss_list_viewとつけます。
 * TextViewの記述は削除しておきます。
-![](images/rss_list_activity/2_.png)
+![](images/rss_list_activity/34_.png)
 
 #### ListViewに表示される項目の管理に必要なRssListAdapterクラスを追加します。 ####
 * app/javaの中でMainActivityの入っているディレクトリを選択して右クリックします。
@@ -14,18 +13,14 @@
 * NameにRssListAdapterと入力してOKでクラスを作成します。
 ![](images/rss_list_activity/33_.png)
 ![](images/rss_list_activity/6_.png)
-* 同じようにしてRssListItemクラスも作成しておきます。
-![](images/rss_list_activity/7_.png)
-* RssListAdapterにArrayAdapterを継承させます。
+* 同じようにしてRssDataクラスも作成しておきます。
+![](images/rss_list_activity/35_.png)
+* RssListAdapterにRecyclerView.Adapterを継承させます。
 ![](images/rss_list_activity/8_.png)
-* ArrayAdapterを継承させるとエラーが出るので、クリックしてCreate constructor matching superを選択して実装を追加していきます。
+* RecyclerView.Adapterを継承させるとエラーが出るので、クリックしてCreate constructor matching superを選択して実装を追加していきます。
 ![](images/rss_list_activity/9_.png)
-* ArrayAdapter(Context,int,List<T>)のやつを選択して実装を追加します。
-![](images/rss_list_activity/10_.png)
-* コンストラクタが作成されました。
-![](images/rss_list_activity/11_.png)
 
-#### ListViewの１項目分のlayoutファイルを作成します。 ####
+#### RecycleViewの１項目分のlayoutファイルを作成します。 ####
 * app/res/layoutで右クリックして、New -> Layout resource fileで追加します。
 ![](images/rss_list_activity/12_.png)
 * File nameにrss_list_itemと入力してOKで作成します。
