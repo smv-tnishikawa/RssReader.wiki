@@ -10,14 +10,14 @@
 
 * Androidではアプリからインターネットにアクセスするには、インターネットアクセスのPermissionが必要になります。
 * app/manifestsのAndroidManifest.xmlを開き、インターネットアクセスのPermissionを追加しておきます。
-<pre>
-&lt;uses-permission android:name="android.permission.INTERNET" /&gt;
-</pre>
+```xml
+<uses-permission android:name="android.permission.INTERNET" />
+```
 ![](images/get_rss_data/4_.png)
 
 * AsyncWebAccessクラスに戻り、別スレッドで行う処理をdoInBackgroundに実装します。
 * 例外処理でゴチャゴチャしてますが、URLを受け取り、そのURLからデータを取得して、データをStringにして返す単純な処理です。
-<pre>
+```java
 @Override
     protected String doInBackground(String... params) {
         if (params.length <= 0) {
@@ -60,22 +60,22 @@
         }
         return sb.toString();
     }
-</pre>
+```
 * 別スレッドでの処理終了後に呼ばれるonPostExecuteメソッド内では、取得したRSSからListViewを更新する処理を後で実装します。
 * この処理はMainActivity側にまとめておきたいので、AsyncWebAccessクラスを抽象クラスに変更し、
 onPostExecuteメソッドは抽象メソッドとして宣言しておきます。
-<pre>
+```java
 public abstract class AsyncWebAccess extends AsyncTask<String, Void, String> {
     ...
     @Override
     protected abstract void onPostExecute(String result);
 }
-</pre>
+```
 ![](images/get_rss_data/5_.png)
 
-* MainActivityに戻って、Rssデータを取得してListViewを更新するrequestRssメソッドをAsyncWebAccessを使って実装します。
+* MainActivityに戻って、Rssデータを取得してRecycleViewを更新するrequestRssメソッドをAsyncWebAccessを使って実装します。
 * ここではまだ、取得したRSSデータはデバッグログに出力して、RSSデータがちゃんと取得できているか確認できるようにしておきます。
-<pre>
+```java
     private void requestRss() {
         final AsyncWebAccess asyncWebAccess = new AsyncWebAccess() {
             @Override
@@ -86,14 +86,14 @@ public abstract class AsyncWebAccess extends AsyncTask<String, Void, String> {
         String[] params = {"http://feeds.feedburner.com/hatena/b/hotentry"};
         asyncWebAccess.execute(params);
     }
-</pre>
+```
 ![](images/get_rss_data/6_.png)
 * onCreateでrequestRssメソッドを呼び出すようにしておきます。
 ![](images/get_rss_data/7_.png)
 * デバッグログを表示する際にどのクラスのログなのかわかりやすくするためにTAGを宣言しておきます。
-<pre>
+```java
     private static final String TAG = MainActivity.class.getSimpleName();
-</pre>
+```
 ![](images/get_rss_data/8_.png)
 * 仮想端末で実行してみると、Android MonitorタブのlogcatでMainActivityでログをフィルタすると、このようにRSSデータのログがでます。
 ![](images/get_rss_data/9_.png)
@@ -101,7 +101,7 @@ public abstract class AsyncWebAccess extends AsyncTask<String, Void, String> {
 * RSSデータが取得できたので、データを扱いやすいようにRSSデータからRssListItemの配列を生成するRssParserクラスを作成していきます。
 ![](images/get_rss_data/10_.png)
 * RssParserクラスではXmlPullParserを使用して、parseメソッド内でRSSのXMLを解析してRssListItemを生成し、配列に格納してます。
-<pre>
+```java
 public class RssParser {
     private static final String TAG = RssParser.class.getSimpleName();
 
@@ -170,34 +170,34 @@ public class RssParser {
         return rssListItems;
     }
 }
-</pre>
+```
 ![](images/get_rss_data/11_.png)
 
-* MainActivityに戻って、RssParserクラスを組み込んで、取得したRSSデータでListViewを更新するようにします。
-* ListViewを更新するために、initListViewメソッドのローカル変数になっていたrssListAdapterをフィールド変数に変更します。
+* MainActivityに戻って、RssParserクラスを組み込んで、取得したRSSデータでRecycleViewを更新するようにします。
+* RecycleViewを更新するために、initListViewメソッドのローカル変数になっていたrssListAdapterをフィールド変数に変更します。
 ![](images/get_rss_data/12_.png)
 ![](images/get_rss_data/13_.png)
 
-* ListViewを更新するために、RssListAdapterクラスでupdateメソッドを定義しておきます。
-<pre>
-    public void update(final List<RssListItem> items) {
-        this.clear();
-        this.addAll(items);
+* RecycleViewを更新するために、RssListAdapterクラスでupdateメソッドを定義しておきます。
+```java
+    public void updateList(List<RssData> dataset) {
+        this.dataset.clear();
+        this.dataset.addAll(dataset);
         this.notifyDataSetChanged();
     }
-</pre>
+```
 ![](images/get_rss_data/14_.png)
 
 * MainActivityでrequestRssメソッド内で定義している
 onPostExecuteメソッドでログ出力していたコードをRSSデータからListViewを更新する処理に修正します。
-<pre>
+```java
             @Override
             protected void onPostExecute(String result) {
                 RssParser rssParser = new RssParser();
                 List<RssListItem> rssListItems = rssParser.parse(result);
                 adapter.update(rssListItems);
             }
-</pre>
+```
 ![](images/get_rss_data/15_.png)
 * 仮想端末で実行すると、RSSで取得したデータがListViewに表示されます。
 ![](images/get_rss_data/16_.png)
