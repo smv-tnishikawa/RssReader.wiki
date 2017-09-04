@@ -1,6 +1,14 @@
 #### RSSリスト画面を作成していきます。 ####
 
 #### RecycleViewを追加します。 ####
+* GradleScript->bundle.gradle(Module.app)を開きます。
+* dependenciesの中に下記のコードを追加してRecycleViewが使えるようにします。
+![](images/rss_list_activity/45_.png)
+```
+    compile 'com.android.support:appcompat-v7:25.3.1'
+    compile 'com.android.support:recyclerview-v7:25.3.1'
+```
+
 * 画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるRecycleViewを追加します。
 * DesignタブからTextタブに切り替えて、RecycleViewを追加します。
 ```xml
