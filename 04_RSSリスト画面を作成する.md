@@ -48,6 +48,7 @@
 ![](images/rss_list_activity/37_.png)
 ```java
 public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHolder> {
+
     @Override
     public RssListAdapter.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         return null;
@@ -61,6 +62,13 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
     @Override
     public int getItemCount() {
         return 0;
+    }
+
+    static class ViewHolder extends RecyclerView.ViewHolder{
+
+        public ViewHolder(View itemView) {
+            super(itemView);
+        }
     }
 }
 ```
