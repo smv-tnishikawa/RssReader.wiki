@@ -9,6 +9,7 @@
     compile 'com.android.support:recyclerview-v7:25.3.1'
 ```
 
+* res->layout->activity_main.xml
 * 画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるRecycleViewを追加します。
 * DesignタブからTextタブに切り替えて、RecycleViewを追加します。
 ```xml
