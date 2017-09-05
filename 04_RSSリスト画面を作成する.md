@@ -135,7 +135,7 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
             rssListItems.add(item);
         }
 
-        rssListAdapter = new RssListAdapter(rssListItems);
+        RssListAdapter rssListAdapter = new RssListAdapter(rssListItems);
         rssListView.setAdapter(rssListAdapter);
     }
 ```
