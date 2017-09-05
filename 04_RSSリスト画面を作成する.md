@@ -149,6 +149,11 @@ public class RssData {
         rssListView.setAdapter(rssListAdapter);
     }
 ```
+下記の行でエラーが出ますが、次のRssListAdapterの実装が終われば消えるのでとりあえずは無視しておきます。
+```java
+RssListAdapter rssListAdapter = new RssListAdapter(rssListItems);
+```
+
 ![](images/rss_list_activity/39_.png)
 * onCreateメソッドでinitListViewメソッドを呼び出すよう修正します。
 ![](images/rss_list_activity/40_.png)
