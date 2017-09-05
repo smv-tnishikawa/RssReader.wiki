@@ -89,7 +89,7 @@
             public void onClick(View view, RssData rssData) {
                 final String title = rssData.title;
                 final String url = rssData.url;
-                ArticleViewerActivity.launchFrom(MainActivity.this, title, url);
+                ArticleViewerActivity.launchFrom(MainActivity.this, url);
             }
 ```
 ![](images/add_listitem_click/21_.png)
