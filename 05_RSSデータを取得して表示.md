@@ -7,6 +7,19 @@
 ![](images/get_rss_data/2_.png)
 * AsyncWebAccessクラスにAsyncTaskを継承させ、必要なメソッドをオーバーライドします。一旦、中身は空のままにしておきます。
 ![](images/get_rss_data/3_.png)
+```java
+public abstract class AsyncWebAccess extends AsyncTask<String, Void, String> {
+
+    @Override
+    protected String doInBackground(String... params) {
+       return "";
+    }
+
+    @Override
+    protected abstract void onPostExecute(String result);
+
+}
+```
 
 * Androidではアプリからインターネットにアクセスするには、インターネットアクセスのPermissionが必要になります。
 * app/manifestsのAndroidManifest.xmlを開き、インターネットアクセスのPermissionを追加しておきます。
