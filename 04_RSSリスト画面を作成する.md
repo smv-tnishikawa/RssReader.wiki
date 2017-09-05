@@ -71,7 +71,7 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
 }
 ```
 * import の設定が手動だと面倒なので、以下の設定を入れておくと良いでしょう。
-![](images/rss_list_activity/auto_import_.png)
+![](images/rss_list_activity/auto_import.png)
 
 #### RecycleViewの１項目分のlayoutファイルを作成します。 ####
 * app/res/layoutで右クリックして、New -> Layout resource fileで追加します。
