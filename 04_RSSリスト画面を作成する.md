@@ -71,6 +71,11 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
 }
 ```
 * import の設定が手動だと面倒なので、以下の設定を入れておくと良いでしょう。
+この設定を入れておくとリアルタイムでimportを自動で解決してくれます。
+```
+Optimize imports on the fly
+Add unambiguous on the fly
+```
 ![](images/rss_list_activity/auto_import.png)
 
 #### RecycleViewの１項目分のlayoutファイルを作成します。 ####
