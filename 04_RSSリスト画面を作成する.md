@@ -118,6 +118,16 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
 
 </LinearLayout>
 ```
+#### RssDataにRSSのタイトルと内容、URL格納数フィールドを追加します。 ####
+```java
+public class RssData {
+
+    public String title;
+    public String subText;
+    public String url;
+}
+```
+![](images/rss_list_activity/41_.png)
 
 #### ListViewの項目を表示する処理を追加します。 ####
 * app/java のMainActivityに行って、initListViewメソッドを追加します。
@@ -143,16 +153,7 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
 * onCreateメソッドでinitListViewメソッドを呼び出すよう修正します。
 ![](images/rss_list_activity/40_.png)
 
-#### RssDataにRSSのタイトルと内容、URL格納数フィールドを追加します。 ####
-```java
-public class RssData {
 
-    public String title;
-    public String subText;
-    public String url;
-}
-```
-![](images/rss_list_activity/41_.png)
 
 #### RssListAdapterでRssDataを扱う処理を追加します。 ####
 * RecyclerViewで項目ごとに処理する内容をonBindViewHolderなどをオーバーライドして記述します。
