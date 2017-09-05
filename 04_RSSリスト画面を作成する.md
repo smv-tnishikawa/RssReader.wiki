@@ -43,6 +43,7 @@
 * RecyclerView.Adapterを継承させるとエラーが出るので、クリックしてimplement methodsを選択して実装を追加していきます。
 ![](images/rss_list_activity/36_.png)
 ![](images/rss_list_activity/37_.png)
+* impotが足りないので、エラーになると思うので適時解決してください。
 ```java
 public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHolder> {
 
