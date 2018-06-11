@@ -57,6 +57,7 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
 ![](images/rss_list_activity/36_.png)
 ![](images/rss_list_activity/37_.png)
 * impotが足りないので、エラーになると思うので適時解決してください。
+* RssListAdapter.ViewHolderはまだ実装していないのでエラーのままでも大丈夫です。
 ```java
 public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHolder> {
 
