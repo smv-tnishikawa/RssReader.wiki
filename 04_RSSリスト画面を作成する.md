@@ -5,7 +5,10 @@
 * GradleScript->bundle.gradle(Module:app)を開きます。
 * dependenciesの中に下記のコードを追加してRecycleViewを使えるようにします。
 ![](images/rss_list_activity/45_.png)
-* バージョンは適時読み替えてください。
+```
+implementation 'com.android.support:appcompat-v7:27.1.1'
+```
+という行があるはずなので、ここの27.1.1という部分のバージョンに合わせてrecyclerviewにも指定してください
 ```
     implementation 'com.android.support:recyclerview-v7:27.1.1'
 ```
