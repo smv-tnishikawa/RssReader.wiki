@@ -2,7 +2,7 @@
 * RSSのリストを表示する部分をRecycleViewという部品を使って作成していきます。
 
 #### RecycleViewを使えるようにする ####
-* GradleScript->bundle.gradle(Module.app)を開きます。
+* GradleScript->bundle.gradle(Module:app)を開きます。
 * dependenciesの中に下記のコードを追加してRecycleViewを使えるようにします。
 ![](images/rss_list_activity/45_.png)
 * バージョンは適時読み替えてください。
