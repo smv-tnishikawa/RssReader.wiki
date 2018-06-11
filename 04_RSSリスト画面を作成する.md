@@ -108,7 +108,11 @@ Add unambiguous on the fly
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
-    android:layout_marginTop="10dp">
+    android:layout_marginTop="10dp"
+    android:background="?android:selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground">
 
     <TextView
         android:id="@+id/titleText"
@@ -117,6 +121,7 @@ Add unambiguous on the fly
         android:layout_marginEnd="10dp"
         android:layout_marginStart="10dp"
         android:text="TextView"
+        android:textAppearance="@style/TextAppearance.AppCompat.Body1"
         app:layout_constraintBottom_toTopOf="@id/subText"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -129,9 +134,11 @@ Add unambiguous on the fly
         android:layout_marginEnd="10dp"
         android:layout_marginStart="10dp"
         android:text="TextView"
+        android:textAppearance="@style/TextAppearance.AppCompat.Caption"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
+    />
 
 </android.support.constraint.ConstraintLayout>
 ```
