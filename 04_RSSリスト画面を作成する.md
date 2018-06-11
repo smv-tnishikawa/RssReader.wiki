@@ -1,4 +1,5 @@
 #### RSSリスト画面を作成していきます。 ####
+* RSSのリストを表示する部分をRecycleViewという部品を使って作成していきます。
 
 #### RecycleViewを追加します。 ####
 * GradleScript->bundle.gradle(Module.app)を開きます。
