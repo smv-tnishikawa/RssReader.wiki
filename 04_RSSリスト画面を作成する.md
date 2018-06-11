@@ -15,7 +15,7 @@ implementation 'com.android.support:recyclerview-v7:27.1.1'
 ![](images/rss_list_activity/45_.png)
 
 #### RecycleViewを画面に配置 ####
-* res->layout->activity_main.xml
+* app->res->layout->activity_main.xml
 * 画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるRecycleViewを追加します。
 * DesignタブからTextタブに切り替えて、RecycleViewを追加します。
 ```xml
