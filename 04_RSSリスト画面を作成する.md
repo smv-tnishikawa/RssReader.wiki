@@ -16,8 +16,8 @@ implementation 'com.android.support:recyclerview-v7:27.1.1'
 
 #### RecycleViewを画面に配置 ####
 * app->res->layout->activity_main.xml を開きます。
+* layout編集の下の方にある、DesignタブからTextタブに切り替えます。
 * 画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるRecycleViewを追加します。
-* DesignタブからTextタブに切り替えて、RecycleViewを追加します。
 ```xml
     <FrameLayout
         android:id="@+id/content"
