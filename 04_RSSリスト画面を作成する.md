@@ -47,6 +47,11 @@ implementation 'com.android.support:recyclerview-v7:27.1.1'
 * 同じようにしてRssDataクラスも作成しておきます。
 ![](images/rss_list_activity/38_.png)
 * RssListAdapterにRecyclerView.Adapterを継承させます。
+```
+public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHolder> {
+}
+```
+
 ![](images/rss_list_activity/35_.png)
 * RecyclerView.Adapterを継承させるとエラーが出るので、クリックしてimplement methodsを選択して実装を追加していきます。
 ![](images/rss_list_activity/36_.png)
