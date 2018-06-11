@@ -37,7 +37,7 @@ implementation 'com.android.support:recyclerview-v7:27.1.1'
 ```
 ![](images/rss_list_activity/34_.png)
 
-#### ListViewに表示される項目の管理に必要なRssListAdapterクラスを追加します。 ####
+#### RecycleViewに表示される項目の管理に必要なRssListAdapterクラスを追加します。 ####
 * app/javaの中でMainActivityの入っているディレクトリを選択して右クリックします。
 * New -> Java Class と選択します。
 ![](images/rss_list_activity/5_.png)
