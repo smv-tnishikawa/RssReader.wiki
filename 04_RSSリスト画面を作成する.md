@@ -19,11 +19,14 @@ implementation 'com.android.support:recyclerview-v7:27.1.1'
 * layout編集の下の方にある、DesignタブからTextタブに切り替えます。
 * 画面のlayoutファイルにもともと置かれているTextViewの代わりにリスト表示をしてくれるRecycleViewを追加します。
 ```xml
-    <FrameLayout
+<FrameLayout
         android:id="@+id/content"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        app:layout_constraintBottom_toTopOf="@id/navigation"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <android.support.v7.widget.RecyclerView
             android:id="@+id/rss_list_view"
