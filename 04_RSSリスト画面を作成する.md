@@ -249,6 +249,56 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
 ![](images/rss_list_activity/22_.png)
 ![](images/rss_list_activity/23_.png)
 ![](images/rss_list_activity/24_.png)
+```
+public class MainActivity extends AppCompatActivity {
+
+    private BottomNavigationView.OnNavigationItemSelectedListener mOnNavigationItemSelectedListener
+            = new BottomNavigationView.OnNavigationItemSelectedListener() {
+
+        @Override
+        public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+            switch (item.getItemId()) {
+                case R.id.navigation_home:
+                    return true;
+                case R.id.navigation_dashboard:
+                    return true;
+                case R.id.navigation_notifications:
+                    return true;
+            }
+            return false;
+        }
+    };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        BottomNavigationView navigation = (BottomNavigationView) findViewById(R.id.navigation);
+        navigation.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);
+
+        initListView();
+    }
+
+
+    private void initListView() {
+        final RecyclerView rssListView = (RecyclerView) findViewById(R.id.rss_list_view);
+        rssListView.setHasFixedSize(true);
+        rssListView.setLayoutManager(new LinearLayoutManager(this));
+
+        final ArrayList rssListItems = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            RssData item = new RssData();
+            item.title = "テストタイトル";
+            item.subText = "テストテキスト";
+            rssListItems.add(item);
+        }
+
+        RssListAdapter rssListAdapter = new RssListAdapter(rssListItems);
+        rssListView.setAdapter(rssListAdapter);
+    }
+}
+```
 
 * ここまでで、エラーもなくなり仮想端末で実行できる状態になっているはずなので実行してみると、このような画面になります。
 ![](images/rss_list_activity/44_.png)
