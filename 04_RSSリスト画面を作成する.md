@@ -83,6 +83,7 @@ public class RssListAdapter extends RecyclerView.Adapter<RssListAdapter.ViewHold
     }
 }
 ```
+#### importを自動で解決する設定 ####
 * import の設定が手動だと面倒なので、以下の設定を入れておくと良いでしょう。
 この設定を入れておくとリアルタイムでimportを自動で解決してくれます。
 ```
