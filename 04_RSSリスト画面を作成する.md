@@ -100,12 +100,7 @@ Add unambiguous on the fly
 ![](images/rss_list_activity/13_.png)
 * 作成したlayoutファイルが表示されます。
 ![](images/rss_list_activity/14_.png)
-* ここにTextViewを２つ置いていきます。
-![](images/rss_list_activity/15_.png)
-* このような感じでTextViewを２つ縦に並んだ状態になります。
-![](images/rss_list_activity/16_.png)
-* ２つのTextViewにそれぞれtitleTextとsubTextとidをつけます。
-![](images/rss_list_activity/17_.png)
+* 下記のようにTextViewを2つ配置します。
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
