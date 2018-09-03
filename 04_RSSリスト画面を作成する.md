@@ -6,11 +6,11 @@
 * dependenciesの中にライブラリを追加するコード書いて、RecycleViewを使えるようにします。
 下記のように書かれた行があるはずなので
 ```
-implementation 'com.android.support:appcompat-v7:27.1.1'
+implementation 'com.android.support:appcompat-v7:28.0.0-rc01'
 ```
 ここの27.1.1という部分のバージョンに合わせてrecyclerviewにも指定して下記のように追加します。
 ```
-implementation 'com.android.support:recyclerview-v7:27.1.1'
+implementation 'com.android.support:recyclerview-v7:28.0.0-r01'
 ```
 ![](images/rss_list_activity/45_.png)
 
