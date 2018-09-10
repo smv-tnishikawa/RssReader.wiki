@@ -10,7 +10,7 @@ implementation 'com.android.support:appcompat-v7:28.0.0-rc01'
 ```
 ここの27.1.1という部分のバージョンに合わせてrecyclerviewにも指定して下記のように追加します。
 ```
-implementation 'com.android.support:recyclerview-v7:28.0.0-r01'
+implementation 'com.android.support:recyclerview-v7:28.0.0-rc01'
 ```
 ![](images/rss_list_activity/45_.png)
 
@@ -23,7 +23,7 @@ implementation 'com.android.support:recyclerview-v7:28.0.0-r01'
         android:id="@+id/content"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@id/navigation"
+        app:layout_constraintBottom_toTopOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent">
