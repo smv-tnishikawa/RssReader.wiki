@@ -138,7 +138,6 @@ Add unambiguous on the fly
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
-    />
 
 </android.support.constraint.ConstraintLayout>
 ```
