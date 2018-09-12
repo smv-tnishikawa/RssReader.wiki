@@ -96,7 +96,7 @@ public abstract class AsyncWebAccess extends AsyncTask<String, Void, String> {
                 Log.d(TAG,result);
             }
         };
-        String[] params = {"http://feeds.feedburner.com/hatena/b/hotentry"};
+        String[] params = {"https://feeds.feedburner.com/hatena/b/hotentry"};
         asyncWebAccess.execute(params);
     }
 ```
